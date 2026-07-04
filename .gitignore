@@ -23,4 +23,5 @@ frontend/dist/
 
 # IDE
 .vscode/
-.idea/
+.idea/node_modules/
+.env.tmp
