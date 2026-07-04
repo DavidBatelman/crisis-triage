@@ -1,0 +1,78 @@
+{
+  "best_val_macro_f1": 0.7405806209737122,
+  "report": {
+    "caution_and_advice": {
+      "precision": 0.6295754026354319,
+      "recall": 0.7818181818181819,
+      "f1-score": 0.6974858069748581,
+      "support": 550.0
+    },
+    "displaced_people_and_evacuations": {
+      "precision": 0.838074398249453,
+      "recall": 0.9364303178484108,
+      "f1-score": 0.8845265588914549,
+      "support": 409.0
+    },
+    "infrastructure_and_utility_damage": {
+      "precision": 0.7541163556531284,
+      "recall": 0.8267148014440433,
+      "f1-score": 0.7887485648679678,
+      "support": 831.0
+    },
+    "injured_or_dead_people": {
+      "precision": 0.920844327176781,
+      "recall": 0.935656836461126,
+      "f1-score": 0.9281914893617021,
+      "support": 746.0
+    },
+    "missing_or_found_people": {
+      "precision": 0.6744186046511628,
+      "recall": 0.8055555555555556,
+      "f1-score": 0.7341772151898734,
+      "support": 36.0
+    },
+    "not_humanitarian": {
+      "precision": 0.5857740585774058,
+      "recall": 0.6521739130434783,
+      "f1-score": 0.6171932402645114,
+      "support": 644.0
+    },
+    "other_relevant_information": {
+      "precision": 0.6004645760743321,
+      "recall": 0.41828478964401294,
+      "f1-score": 0.49308536003814973,
+      "support": 1236.0
+    },
+    "requests_or_urgent_needs": {
+      "precision": 0.47044917257683216,
+      "recall": 0.7537878787878788,
+      "f1-score": 0.5793304221251819,
+      "support": 264.0
+    },
+    "rescue_volunteering_or_donation_effort": {
+      "precision": 0.8804347826086957,
+      "recall": 0.8219557195571956,
+      "f1-score": 0.8501908396946565,
+      "support": 2168.0
+    },
+    "sympathy_and_support": {
+      "precision": 0.8296943231441049,
+      "recall": 0.8360836083608361,
+      "f1-score": 0.8328767123287671,
+      "support": 909.0
+    },
+    "accuracy": 0.757731297318106,
+    "macro avg": {
+      "precision": 0.7183846001347327,
+      "recall": 0.7768461602520718,
+      "f1-score": 0.7405806209737122,
+      "support": 7793.0
+    },
+    "weighted avg": {
+      "precision": 0.7613915782712992,
+      "recall": 0.757731297318106,
+      "f1-score": 0.7545063133301853,
+      "support": 7793.0
+    }
+  }
+}

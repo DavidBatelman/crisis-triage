@@ -1,0 +1,54 @@
+version: "3.9"
+
+# One command to start everything: docker-compose up
+# This is how any engineer clones your repo and runs it locally.
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER:     crisis
+      POSTGRES_PASSWORD: crisis
+      POSTGRES_DB:       crisis_triage
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crisis"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://crisis:crisis@postgres:5432/crisis_triage
+      REDIS_URL:    redis://redis:6379
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      # Mount ml/models so the container can load your trained weights
+      - ./ml/models:/app/ml/models:ro
+      - ./data/raw:/app/data/raw:ro
+
+volumes:
+  postgres_data:
